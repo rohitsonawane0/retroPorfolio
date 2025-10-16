@@ -1,0 +1,467 @@
+.projects-container {
+  min-height: 100vh;
+  padding: 60px 20px;
+  background: linear-gradient(
+    135deg,
+    rgba(0, 0, 0, 0.9) 0%,
+    rgba(0, 255, 0, 0.05) 100%
+  );
+}
+
+.projects-content {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.section-title {
+  font-size: 24px;
+  color: #00ff00;
+  margin-bottom: 20px;
+  text-shadow: 0 0 20px rgba(0, 255, 0, 0.8);
+  letter-spacing: 3px;
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  from {
+    text-shadow: 0 0 20px rgba(0, 255, 0, 0.8);
+  }
+  to {
+    text-shadow: 0 0 30px rgba(0, 255, 0, 1), 0 0 40px rgba(0, 255, 0, 0.8);
+  }
+}
+
+.section-subtitle {
+  font-size: 12px;
+  color: #cccccc;
+  animation: blink 1.5s infinite;
+}
+
+@keyframes blink {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  51%,
+  100% {
+    opacity: 0.5;
+  }
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 30px;
+  margin-bottom: 60px;
+}
+
+.project-card {
+  background: rgba(0, 0, 0, 0.9);
+  border: 2px solid #00ff00;
+  padding: 0;
+  position: relative;
+  transition: all 0.3s ease;
+  animation: slideInUp 0.6s ease forwards;
+  opacity: 0;
+  transform: translateY(30px);
+  cursor: pointer;
+  overflow: hidden;
+}
+
+@keyframes slideInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.project-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0, 255, 0, 0.4), inset 0 0 0 1px #00ff00;
+  border-color: #ffffff;
+}
+
+.project-card.hovered {
+  transform: translateY(-5px);
+}
+
+.project-image {
+  position: relative;
+  height: 120px;
+  background: linear-gradient(135deg, #1a1a2e, #16213e);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 2px solid #00ff00;
+}
+
+.pixel-image {
+  font-size: 48px;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 0 10px rgba(0, 255, 0, 0.5));
+}
+
+.pixel-image.large {
+  font-size: 64px;
+}
+
+.project-status {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 4px 8px;
+  font-size: 6px;
+  color: #000;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.project-info {
+  padding: 20px;
+}
+
+.project-title {
+  font-size: 14px;
+  color: #ffffff;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.project-description {
+  font-size: 10px;
+  color: #cccccc;
+  line-height: 1.5;
+  margin-bottom: 15px;
+}
+
+.project-technologies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 15px;
+}
+
+.tech-tag {
+  background: rgba(0, 255, 0, 0.2);
+  color: #00ff00;
+  padding: 3px 8px;
+  font-size: 6px;
+  border: 1px solid #00ff00;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.tech-tag.large {
+  font-size: 8px;
+  padding: 5px 10px;
+}
+
+.tech-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.project-meta {
+  margin-bottom: 15px;
+}
+
+.difficulty-badge {
+  font-size: 8px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.project-actions {
+  padding: 0 20px 20px;
+}
+
+.retro-button {
+  background: linear-gradient(45deg, #00ff00, #00cc00);
+  border: 2px solid #00ff00;
+  color: #000;
+  padding: 10px 20px;
+  font-family: "Press Start 2P", monospace;
+  font-size: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.retro-button:hover {
+  background: linear-gradient(45deg, #00cc00, #00ff00);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 255, 0, 0.5);
+}
+
+.retro-button.secondary {
+  background: linear-gradient(45deg, #ff6600, #ff9900);
+  border-color: #ff6600;
+  margin-right: 10px;
+}
+
+.retro-button.secondary:hover {
+  background: linear-gradient(45deg, #ff9900, #ff6600);
+  box-shadow: 0 5px 15px rgba(255, 102, 0, 0.5);
+}
+
+/* Modal styles */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.95);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+  backdrop-filter: blur(5px);
+}
+
+.modal-content {
+  background: #000;
+  border: 3px solid #00ff00;
+  box-shadow: 0 0 50px rgba(0, 255, 0, 0.8);
+  max-width: 90vw;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  animation: modalAppear 0.3s ease;
+  width: 100%;
+  max-width: 800px;
+}
+
+@keyframes modalAppear {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.modal-close {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: #ff0000;
+  border: 2px solid #ff0000;
+  color: #fff;
+  width: 35px;
+  height: 35px;
+  cursor: pointer;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  transition: all 0.3s ease;
+}
+
+.modal-close:hover {
+  background: #cc0000;
+  border-color: #cc0000;
+  transform: scale(1.1);
+}
+
+.project-modal {
+  padding: 30px;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 30px;
+  gap: 20px;
+  border-bottom: 2px solid #00ff00;
+  padding-bottom: 20px;
+}
+
+.modal-image {
+  flex-shrink: 0;
+}
+
+.modal-title-section {
+  flex: 1;
+}
+
+.modal-title {
+  font-size: 18px;
+  color: #ffffff;
+  margin-bottom: 15px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.modal-badges {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.status-badge {
+  padding: 5px 10px;
+  font-size: 8px;
+  color: #000;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.modal-body {
+  margin-bottom: 30px;
+}
+
+.modal-body h3 {
+  font-size: 12px;
+  color: #00ff00;
+  margin-bottom: 15px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-bottom: 1px solid #00ff00;
+  padding-bottom: 5px;
+}
+
+.modal-description {
+  margin-bottom: 25px;
+}
+
+.modal-description p {
+  font-size: 10px;
+  color: #cccccc;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.modal-features {
+  margin-bottom: 25px;
+}
+
+.modal-features ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.modal-features li {
+  font-size: 9px;
+  color: #ffffff;
+  margin-bottom: 8px;
+  padding-left: 15px;
+  position: relative;
+}
+
+.modal-features li::before {
+  content: "▶";
+  position: absolute;
+  left: 0;
+  color: #00ff00;
+  font-size: 8px;
+}
+
+.modal-technologies {
+  margin-bottom: 25px;
+}
+
+.modal-footer {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  flex-wrap: wrap;
+  border-top: 2px solid #00ff00;
+  padding-top: 20px;
+}
+
+.modal-footer .retro-button {
+  width: auto;
+  min-width: 120px;
+  font-size: 8px;
+  padding: 12px 20px;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .projects-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .project-card {
+    max-width: 400px;
+    margin: 0 auto;
+  }
+
+  .modal-header {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .modal-title {
+    font-size: 14px;
+  }
+
+  .modal-footer {
+    flex-direction: column;
+  }
+
+  .modal-footer .retro-button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .projects-container {
+    padding: 40px 10px;
+  }
+
+  .project-image {
+    height: 100px;
+  }
+
+  .pixel-image {
+    font-size: 36px;
+  }
+
+  .project-info {
+    padding: 15px;
+  }
+
+  .project-title {
+    font-size: 12px;
+  }
+
+  .project-description {
+    font-size: 9px;
+  }
+
+  .tech-tag {
+    font-size: 5px;
+    padding: 2px 6px;
+  }
+
+  .modal-content {
+    margin: 10px;
+    max-width: calc(100vw - 20px);
+  }
+
+  .project-modal {
+    padding: 20px;
+  }
+}
+
